@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795947622826,
+      "tag": "0000_create_halo_mentor_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795947780060,
+      "tag": "0001_harden_halo_mentor_training_data",
+      "breakpoints": true
+    }
+  ]
 }

@@ -4,3 +4,4 @@
 - [ ] Build JSONL/YAML exports and the Halo launch checklist.
 - [ ] Build held-out Arena comparisons and training-log explanations.
 - [ ] Add required tests, verify the live flows, check metadata and build logs, and commit the finished changes.
+- [x] Connect Lovable Cloud, enable email sign-in, and create owner-scoped project, prompt, pair, and Arena storage.

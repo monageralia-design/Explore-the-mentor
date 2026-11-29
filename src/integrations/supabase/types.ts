@@ -14,7 +14,197 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      arena_votes: {
+        Row: {
+          base_answer: string
+          base_model: string
+          created_at: string
+          id: string
+          project_id: string
+          prompt_id: string
+          run_id: string
+          trained_answer: string
+          trained_model: string
+          winner: string
+        }
+        Insert: {
+          base_answer: string
+          base_model: string
+          created_at?: string
+          id?: string
+          project_id: string
+          prompt_id: string
+          run_id: string
+          trained_answer: string
+          trained_model: string
+          winner: string
+        }
+        Update: {
+          base_answer?: string
+          base_model?: string
+          created_at?: string
+          id?: string
+          project_id?: string
+          prompt_id?: string
+          run_id?: string
+          trained_answer?: string
+          trained_model?: string
+          winner?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "arena_votes_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "arena_votes_prompt_id_fkey"
+            columns: ["prompt_id"]
+            isOneToOne: false
+            referencedRelation: "prompts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pairs: {
+        Row: {
+          answer_a: string
+          answer_b: string
+          chosen: string | null
+          created_at: string
+          edited_chosen: string | null
+          id: string
+          judged_at: string | null
+          project_id: string
+          prompt_id: string
+          prompt_text: string
+          rejected: string | null
+          status: string
+        }
+        Insert: {
+          answer_a: string
+          answer_b: string
+          chosen?: string | null
+          created_at?: string
+          edited_chosen?: string | null
+          id?: string
+          judged_at?: string | null
+          project_id: string
+          prompt_id: string
+          prompt_text: string
+          rejected?: string | null
+          status?: string
+        }
+        Update: {
+          answer_a?: string
+          answer_b?: string
+          chosen?: string | null
+          created_at?: string
+          edited_chosen?: string | null
+          id?: string
+          judged_at?: string | null
+          project_id?: string
+          prompt_id?: string
+          prompt_text?: string
+          rejected?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pairs_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pairs_prompt_id_fkey"
+            columns: ["prompt_id"]
+            isOneToOne: true
+            referencedRelation: "prompts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      projects: {
+        Row: {
+          audience: string
+          behavior_description: string
+          created_at: string
+          goal_pairs: number
+          id: string
+          language: string
+          name: string
+          rules: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          audience?: string
+          behavior_description: string
+          created_at?: string
+          goal_pairs?: number
+          id?: string
+          language?: string
+          name: string
+          rules?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          audience?: string
+          behavior_description?: string
+          created_at?: string
+          goal_pairs?: number
+          id?: string
+          language?: string
+          name?: string
+          rules?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      prompts: {
+        Row: {
+          created_at: string
+          id: string
+          is_held_out: boolean
+          position: number
+          project_id: string
+          text: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_held_out?: boolean
+          position?: number
+          project_id: string
+          text: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_held_out?: boolean
+          position?: number
+          project_id?: string
+          text?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prompts_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
