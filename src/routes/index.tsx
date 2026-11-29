@@ -43,7 +43,7 @@ function LandingPage() {
           <p className="hero-tagline">Teach an AI your judgment. No code.</p>
           <p className="hero-copy">Turn the choices you make every day into examples a model can learn from.</p>
           <Button asChild size="lg" className="mt-8 gap-3">
-            <Link to="/auth">Start a mentor project <ArrowRight aria-hidden="true" /></Link>
+            <Link to="/demo">Open the live demo <ArrowRight aria-hidden="true" /></Link>
           </Button>
           <p className="hero-caption">Built for people who know the work, not the code.</p>
         </div>
@@ -79,7 +79,7 @@ function LandingPage() {
           <h2 className="font-display text-4xl text-foreground md:text-5xl">Make the next answer better.</h2>
         </div>
         <Button asChild size="lg" className="gap-3">
-          <Link to="/auth">Start a mentor project <ArrowRight aria-hidden="true" /></Link>
+          <Link to="/auth">Create a mentor project <ArrowRight aria-hidden="true" /></Link>
         </Button>
       </section>
 

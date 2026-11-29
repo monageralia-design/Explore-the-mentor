@@ -33,3 +33,4 @@ use the editor.
 - Store workspace records in Lovable Cloud with ownership enforced by row-level policies; do not create user profile records for this app.
 - Use authenticated TanStack server functions for private project access and all Lovable AI requests, keeping the AI key out of client code.
 - Keep Arena endpoint credentials in ephemeral browser state and send them only directly to endpoints entered by the user; never persist them.
+- Keep the public judge demo entirely in memory and separate from authenticated project operations so reviewers can explore without weakening data ownership.

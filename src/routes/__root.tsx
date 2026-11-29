@@ -87,7 +87,7 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function AppHeader() {
-  const [email, setEmail] = useState<string | null>(null);
+  const [hasSession, setHasSession] = useState(false);
   const queryClient = useQueryClient();
   const router = useRouter();
   const navigate = useNavigate();
@@ -95,12 +95,12 @@ function AppHeader() {
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      setEmail(session?.user.email ?? null);
+      setHasSession(Boolean(session?.user));
       void router.invalidate();
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
     });
     void supabase.auth.getUser().then(({ data, error }) => {
-      setEmail(error ? null : data.user?.email ?? null);
+      setHasSession(!error && Boolean(data.user));
     });
     return () => subscription.unsubscribe();
   }, [queryClient, router]);
@@ -125,9 +125,9 @@ function AppHeader() {
         </Link>
         <nav className="site-nav" aria-label="Main navigation">
           <Button asChild variant="ghost" size="sm"><Link to="/about">About</Link></Button>
-          {email ? (
+          {!hasSession ? <Button asChild variant="ghost" size="sm"><Link to="/demo">Demo</Link></Button> : null}
+          {hasSession ? (
             <>
-              <span className="header-email" title={email}>{email}</span>
               <Button asChild variant="outline" size="sm"><Link to="/dashboard">Workspace</Link></Button>
               <Button type="button" variant="ghost" size="sm" onClick={() => void signOut()}>Sign out</Button>
             </>
