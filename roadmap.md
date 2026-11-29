@@ -1,0 +1,6 @@
+- [ ] Build the Halo Mentor dark interface, landing page, and About page.
+- [ ] Add email-only sign-in and user-owned project, prompt, pair, and Arena data in Lovable Cloud.
+- [ ] Build project Describe, prompt/answer generation, and Judge workflows.
+- [ ] Build JSONL/YAML exports and the Halo launch checklist.
+- [ ] Build held-out Arena comparisons and training-log explanations.
+- [ ] Add required tests, verify the live flows, check metadata and build logs, and commit the finished changes.
