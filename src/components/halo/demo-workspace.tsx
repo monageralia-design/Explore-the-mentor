@@ -1,4 +1,4 @@
-import { useEffect, useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Braces, Check, Scale, Sparkles, Swords } from "lucide-react";
 
@@ -47,7 +47,7 @@ export function DemoWorkspace() {
     setEditedAnswer(answer === "a" ? demoAnswerOne : demoAnswerTwo);
   }
 
-  function saveJudgment(event: globalThis.FormEvent<HTMLFormElement>) {
+  function saveJudgment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (choice && choice !== "skip" && editedAnswer.trim()) setSubmitted(true);
   }
