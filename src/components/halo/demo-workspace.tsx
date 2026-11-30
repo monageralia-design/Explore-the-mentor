@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Braces, Check, Copy, Download, Flame, Play, RotateCcw, Scale, Sparkles, Swords, Trophy } from "lucide-react";
+import { ArrowRight, BookOpen, Braces, Check, Copy, Download, FileJson2, Flame, Play, RotateCcw, Scale, Sparkles, Swords, Trophy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
