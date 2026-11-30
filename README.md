@@ -42,13 +42,9 @@ Prompt: *"Como posso resolver 3x + 5 = 20?"*
 
 ## Screenshots
 
-| Landing | Describe |
-|---|---|
-| ![Landing page](docs/screenshots/landing.png) | ![Describe step](docs/screenshots/demo-describe.png) |
+![Halo Mentor landing page](docs/screenshots/landing.png)
 
-| Judge | Export | Arena |
-|---|---|---|
-| ![Judge step](docs/screenshots/demo-judge.png) | ![Export step](docs/screenshots/demo-export.png) | ![Arena step](docs/screenshots/demo-arena.png) |
+The four demo steps (Describe → Judge → Export → Arena) are fully interactive with no login at **https://pixel-perfect-replay-13042.lovable.app/demo**.
 
 ## Why alignment with Halo beats ordinary fine-tuning
 
