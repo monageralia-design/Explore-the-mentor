@@ -6,6 +6,15 @@ export const PROMPT_BATCH_SIZE = 20;
 export const DATASET_WARNING_THRESHOLD = 200;
 export const ARENA_TEST_SIZE = 20;
 export const JUDGMENT_MILESTONES = [50, 100, 300] as const;
+export const DEMO_JUDGMENT_STREAK_GOAL = 3;
+
+export function nextDemoStreakCount(currentStreak: number, hasVote: boolean): number {
+  return hasVote ? currentStreak + 1 : 0;
+}
+
+export function isDemoStreakMilestone(streak: number): boolean {
+  return streak === DEMO_JUDGMENT_STREAK_GOAL;
+}
 
 export const SAMPLE_PROJECT = {
   name: "Tutor Socrático",

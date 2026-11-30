@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   ARENA_TEST_SIZE,
+  DEMO_JUDGMENT_STREAK_GOAL,
   DATASET_WARNING_THRESHOLD,
   DEFAULT_GOAL_PAIRS,
   PROMPT_BATCH_SIZE,
@@ -13,6 +14,8 @@ import {
   datasetStats,
   haloLaunchCommand,
   latestCompletedArenaRun,
+  isDemoStreakMilestone,
+  nextDemoStreakCount,
 } from "@/lib/halo.data";
 import type { ArenaVoteRow, PairRow, PromptRow } from "@/lib/halo.types";
 
@@ -74,6 +77,14 @@ describe("Halo Mentor data rules", () => {
       "Ask one guiding question at a time",
       "Use examples from daily life in Angola",
     ]);
+  });
+
+  it("celebrates exactly three consecutive demo judgments and resets on a skip", () => {
+    expect(DEMO_JUDGMENT_STREAK_GOAL).toBe(3);
+    expect(nextDemoStreakCount(2, true)).toBe(3);
+    expect(isDemoStreakMilestone(2)).toBe(false);
+    expect(isDemoStreakMilestone(3)).toBe(true);
+    expect(nextDemoStreakCount(2, false)).toBe(0);
   });
 
   it("exports one exact train record and prefers an edited chosen answer", () => {
